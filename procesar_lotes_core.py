@@ -26,7 +26,12 @@ def procesar_lotes(file_descarga):
         'T00025': '3-TC',
         'T00021': 'TC-MANUAL',
         'T00022': 'TC-MANUAL',
-        'T00023': 'TC-MANUAL'
+        'T00023': 'TC-MANUAL',
+        'T00027': '1-PDE',
+        'T00028': '2-PDE',
+        'T00029': '3-PDE',
+        'T00030': '4-PDE',
+        'T00031': '5-PDE'
     }
     colores_caja = {
         '1-CO': 'FFB7B2',      # Rosa pastel
@@ -46,13 +51,19 @@ def procesar_lotes(file_descarga):
         '1-TC': 'C9F2B2',      # Verde lima
         '2-TC': 'B2E0FF',      # Celeste
         '3-TC': 'F2C9B2',      # Durazno
-        'TC-MANUAL': 'E0E0E0'  # Gris claro
+        'TC-MANUAL': 'E0E0E0', # Gris claro
+        '1-PDE': 'FFCCE5',     # Rosa chicle
+        '2-PDE': 'CCE5FF',     # Azul cielo
+        '3-PDE': 'E5FFCC',     # Verde pistacho
+        '4-PDE': 'FFE5CC',     # Melocotón
+        '5-PDE': 'E5CCFF'      # Lavanda
     }
-    # Orden de las cajas dentro del Excel: primero sucursal CO, luego PC, luego TC
+    # Orden de las cajas dentro del Excel: primero sucursal CO, luego PC, luego TC, luego PDE
     orden_cajas = [
         '1-CO', '2-CO', '3-CO', '4-CO', '5-CO', '6-CO Manual', '7-CO Manual',
         '1-PC', '2-PC', '3-PC', '4-PC', '5-PC', 'PC-BKP', 'PC-MANUAL',
-        '1-TC', '2-TC', '3-TC', 'TC-MANUAL'
+        '1-TC', '2-TC', '3-TC', 'TC-MANUAL',
+        '1-PDE', '2-PDE', '3-PDE', '4-PDE', '5-PDE'
     ]
     df = pd.read_excel(file_descarga)
     df = df[~df['Estado'].isin(['Denegada', 'Reversada', 'Error'])]
